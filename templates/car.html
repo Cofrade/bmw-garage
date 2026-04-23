@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="row">
+    <div class="col-md-6">
+        {% if car.image_url %}
+        <img src="{{ car.image_url }}" class="img-fluid rounded" style="width: 100%; object-fit: cover;">
+        {% else %}
+        <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="height: 300px;">
+            <span class="text-white fs-1">🚗</span>
+        </div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ car.model }}</h1>
+        <table class="table mt-3">
+            <tr><td><strong>Year</strong></td><td>{{ car.year }}</td></tr>
+            <tr><td><strong>Color</strong></td><td>{{ car.color }}</td></tr>
+            <tr><td><strong>Horsepower</strong></td><td>{{ car.horsepower }} hp</td></tr>
+        </table>
+        {% if car.description %}
+        <p>{{ car.description }}</p>
+        {% endif %}
+        <a href="/" class="btn btn-secondary">Back to Garage</a>
+        <form action="/delete/{{ car.id }}" method="post" class="d-inline">
+            <button class="btn btn-danger" onclick="return confirm('¿Eliminar este coche?')">Eliminar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

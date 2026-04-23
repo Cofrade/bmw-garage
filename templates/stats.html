@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1 class="mb-4">Garage Stats</h1>
+
+{% if not stats %}
+<p class="text-muted">No cars in your garage yet. <a href="/add">Add your first BMW!</a></p>
+{% else %}
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <p class="stat-label">Total BMWs</p>
+            <p class="stat-value">{{ stats.total }}</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <p class="stat-label">Average Horsepower</p>
+            <p class="stat-value">{{ stats.avg_hp }} <span class="stat-unit">hp</span></p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <p class="stat-label">Most Powerful</p>
+            <p class="stat-value">{{ stats.most_powerful.horsepower }} <span class="stat-unit">hp</span></p>
+            <p class="stat-sub">{{ stats.most_powerful.model }}</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <p class="stat-label">Least Powerful</p>
+            <p class="stat-value">{{ stats.least_powerful.horsepower }} <span class="stat-unit">hp</span></p>
+            <p class="stat-sub">{{ stats.least_powerful.model }}</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <p class="stat-label">Newest</p>
+            <p class="stat-value">{{ stats.newest.year }}</p>
+            <p class="stat-sub">{{ stats.newest.model }}</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="stat-card">
+            <p class="stat-label">Oldest</p>
+            <p class="stat-value">{{ stats.oldest.year }}</p>
+            <p class="stat-sub">{{ stats.oldest.model }}</p>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
