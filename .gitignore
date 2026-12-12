@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.db
+flask_session/
+.env
+.DS_Store

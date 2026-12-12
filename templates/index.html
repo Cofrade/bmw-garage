@@ -20,9 +20,9 @@
             <div class="card-body">
                 <h5 class="card-title">{{ car.model }}</h5>
                 <p class="card-text text-muted">{{ car.year }} · {{ car.color }} · {{ car.horsepower }}hp</p>
-                <a href="/car/{{ car.id }}" class="btn btn-primary btn-sm">Ver detalles</a>
+                <a href="/car/{{ car.id }}" class="btn btn-primary btn-sm">View details</a>
                 <form action="/delete/{{ car.id }}" method="post" class="d-inline">
-                    <button class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este coche?')">Eliminar</button>
+                    <button class="btn btn-danger btn-sm" onclick="return confirm('Remove this car?')">Remove</button>
                 </form>
             </div>
         </div>

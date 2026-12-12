@@ -82,8 +82,9 @@ def register():
         if password != confirmation:
             return apology("passwords don't match")
         try:
-            db.execute("INSERT INTO users (username, hash) VALUES (?, ?)", username, generate_password_hash(password))
-        except:
+            db.execute("INSERT INTO users (username, hash) VALUES (?, ?)",
+                       username, generate_password_hash(password, method="pbkdf2"))
+        except ValueError:
             return apology("username already exists")
         rows = db.execute("SELECT * FROM users WHERE username = ?", username)
         session["user_id"] = rows[0]["id"]
@@ -108,6 +109,7 @@ def login():
     else:
         return render_template("login.html")
 
+
 @app.route("/stats")
 @login_required
 def stats():
@@ -130,7 +132,6 @@ def stats():
         "total": total
     }
     return render_template("stats.html", stats=stats)
-
 
 
 @app.route("/logout")
