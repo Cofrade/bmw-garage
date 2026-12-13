@@ -19,7 +19,7 @@ Python, Flask, SQLite, Jinja2, Bootstrap 5 y CSS.
 ## Cómo probarlo
 
 ```bash
-git clone https://github.com/ZetaX6/bmw-garage.git
+git clone https://github.com/Cofrade/bmw-garage.git
 cd bmw-garage
 python3 -m venv .venv
 source .venv/bin/activate
